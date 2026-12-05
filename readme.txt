@@ -1,8 +1,8 @@
 === HDWebmobile Product Filters ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, product filter, shop filter, layered nav, ajax filter
-Requires at least: 6.9
+Tags: product filter, shop filter, ajax filter, price filter, attribute filter
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,20 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Filter the shop by attribute, price, category, stock and rating. Every filter is applied through WordPress's own query API.
+Filter the shop by attribute, price, category, stock status and rating, with every filter applied through the WordPress and WooCommerce query APIs.
 
 == Description ==
 
 HDWebmobile Product Filters adds a filter panel to your shop and product-category pages. Shoppers narrow the product grid by price range, product category, product attributes (colour, size and so on), stock status, on-sale, and minimum rating. With JavaScript enabled the grid updates without a full page reload; with it disabled the same filters still work as ordinary links.
-
-= Security by design =
-Shop-filter plugins take input straight from the URL on a public, unauthenticated page, which makes them a common home for SQL injection: a filter parameter from an unauthenticated visitor concatenated into a raw SQL statement with no escaping or preparation turns the storefront filter into a database-read primitive.
-
-This plugin closes that entire class of bug by construction:
-
-* **No SQL is ever built.** Every filter is turned into standard `WP_Query` arguments (`tax_query`, `meta_query`, `post__in`) and handed to WooCommerce's own product query through the `woocommerce_product_query` hook. WordPress prepares and escapes all of it. The plugin never calls `$wpdb` and never assembles a query fragment.
-* **Every value is validated before use.** Category and attribute filters are matched against real, registered taxonomies and terms; prices are cast with `floatval()` and clamped; stock status and rating are checked against a fixed allow-list. An unrecognised or malformed value is dropped, not passed along.
-* **Read-only.** The filters only ever read the query string to build a query. Nothing about them changes site state, so there is no write path to protect.
 
 = Key Features =
 * Filter by price range, category, product attributes, stock status, on sale, and minimum rating
@@ -33,7 +24,13 @@ This plugin closes that entire class of bug by construction:
 * Respects the current sort order, search term and pagination
 * Works on the classic shop template and block-based shop/archive templates
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Built on WooCommerce's product query.** Filters become standard WordPress query arguments. The plugin never writes its own database queries.
+* **Every value checked.** Categories and attributes must exist, prices are numbers, and stock status and rating come from fixed lists.
+* **Read-only.** Filters never change anything on your site.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Filters the main shop / product-category / product-tag / product archive query only; it does not filter arbitrary custom product grids elsewhere on the page
 * No filter result counts per option in this version
 * Attribute filters cover global product attributes (the `pa_*` taxonomies), not per-product custom attributes
@@ -46,6 +43,20 @@ If it helps your site, please consider [leaving an honest review on WordPress.or
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-product-filters` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > HDWebmobile > Product Filters** to choose which filters to show.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+It does not change the Cart or Checkout, so it works with either.
+
+= Will it work with my theme? =
+It works on the classic shop template and on block-based shop and archive templates.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
