@@ -51,7 +51,22 @@ final class HDPF_Render
 
     public function auto_render()
     {
-        echo $this->get_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_html() escapes every dynamic value at the point of output.
+        $html = $this->get_html();
+        if ('' === trim($html)) {
+            return;
+        }
+
+        /** Whether the automatic panel above the shop starts closed, so products stay in view. */
+        if (!apply_filters('hdpf_collapse_filters', true)) {
+            echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_html() escapes every dynamic value at the point of output.
+            return;
+        }
+
+        $active = array_filter(HDPF_Query::get_active_filters());
+
+        printf('<details class="hdpf-collapse"%s><summary>%s</summary>', $active ? ' open' : '', esc_html__('Filters', 'hdwebmobile-product-filters'));
+        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_html() escapes every dynamic value at the point of output.
+        echo '</details>';
     }
 
     private function get_html()

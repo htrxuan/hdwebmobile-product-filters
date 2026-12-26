@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Product Filters
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-product-filters/
  * Description: Filter the shop by attribute, price, category, stock and rating. Every filter is applied through WordPress's own query API -- no filter value is ever put into a SQL string.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDPF_VERSION', '1.0.0');
+define('HDPF_VERSION', '1.0.1');
 define('HDPF_PLUGIN_FILE', __FILE__);
 define('HDPF_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDPF_PLUGIN_URL', plugin_dir_url(__FILE__));

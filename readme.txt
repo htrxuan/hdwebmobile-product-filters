@@ -5,7 +5,7 @@ Tags: product filter, shop filter, ajax filter, price filter, attribute filter
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -77,5 +77,13 @@ The panel appears on the shop and product-category pages. Selecting options narr
 
 == Changelog ==
 
+= 1.0.1 =
+* Change: the filter panel added above the shop now starts closed behind a Filters link, so products are visible straight away. It opens by itself when a filter is active. The hdpf_collapse_filters filter keeps it always open.
+
 = 1.0.0 =
 * Initial release: price / category / attribute / stock / on-sale / rating filters applied entirely through WP_Query, with a no-reload progressive enhancement.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+The shop filter panel now starts closed so products stay in view.

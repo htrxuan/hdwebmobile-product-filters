@@ -53,3 +53,15 @@
 	opacity: .55;
 	pointer-events: none;
 }
+
+/* Closed by default above the shop, so the products are visible without scrolling. */
+.hdpf-collapse {
+	clear: both;
+	margin-bottom: 1.5em;
+}
+
+.hdpf-collapse > summary {
+	cursor: pointer;
+	font-weight: 600;
+	margin-bottom: 0.75em;
+}
